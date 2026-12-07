@@ -824,7 +824,7 @@
 		"@azure/identity": {
 			"@azure/msal-node": "^7.1.0"
 		},
-		"decode-uri-component": ">=0.5.0",
+		"decode-uri-component": ">=0.5.1",
 		"js-yaml": ">=5.4.1",
 		"serialize-javascript": ">=7.1.4",
 		"mochawesome": {
