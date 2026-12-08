@@ -717,7 +717,6 @@
 		]
 	},
 	"dependencies": {
-		"@mixer/parallel-prettier": "^2.0.2",
 		"@vscode/debugadapter": "^1.63.0",
 		"@vscode/debugprotocol": "^1.68.0",
 		"@vscode/js-debug-browsers": "^1.1.2",
@@ -811,12 +810,7 @@
 			".": "^15.0.0",
 			"minimatch": "^11.0.10"
 		},
-		"glob-stream": {
-			"glob": "^7.2.0"
-		},
-		"vinyl-fs": {
-			"glob": "^7.2.0"
-		},
+		"glob-stream": "^8.0.4",
 		"minimatch": {
 			"brace-expansion": ">=5.0.12"
 		},

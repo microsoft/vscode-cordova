@@ -4,7 +4,7 @@ const cp = require("child_process");
 
 const runPrettier = async fix => {
     const child = cp.fork(
-        "./node_modules/@mixer/parallel-prettier/dist/index.js",
+        "./node_modules/prettier/bin-prettier.js",
         [
             fix ? "--write" : "--list-different",
             "test/**/*.ts",
