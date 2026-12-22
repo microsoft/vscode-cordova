@@ -56,6 +56,20 @@ export class CordovaIosDeviceLauncher {
                     `${projectName}-Info.plist`,
                 );
                 const plist = pl.parse(fs.readFileSync(filepath, "utf8"));
+                if (
+                    !plist ||
+                    typeof plist !== "object" ||
+                    !("CFBundleIdentifier" in plist) ||
+                    typeof plist.CFBundleIdentifier !== "string"
+                ) {
+                    throw new Error(
+                        localize(
+                            "InvalidBundleIdentifier",
+                            "Unable to read CFBundleIdentifier from {0}.",
+                            filepath,
+                        ),
+                    );
+                }
                 // Since Cordova 9, no plain value is used, so we need to take it from project.pbxproj
                 if (plist.CFBundleIdentifier === "$(PRODUCT_BUNDLE_IDENTIFIER)") {
                     return this.getBundleIdentifierFromPbxproj(
@@ -165,12 +179,27 @@ export class CordovaIosDeviceLauncher {
                     );
                 }
 
-                const list: any[] = pl.parse(fs.readFileSync(filename, "utf8"));
+                const list = pl.parse(fs.readFileSync(filename, "utf8"));
                 fs.unlinkSync(filename);
+                if (!Array.isArray(list)) {
+                    throw ErrorHelper.getInternalError(
+                        InternalErrorCode.UnableToListInstalledApplicationsOnDevice,
+                    );
+                }
                 for (let i = 0; i < list.length; ++i) {
-                    if (list[i].CFBundleIdentifier === packageId) {
-                        const path: string = list[i].Path;
-                        return path;
+                    const app = list[i];
+                    if (
+                        app &&
+                        typeof app === "object" &&
+                        "CFBundleIdentifier" in app &&
+                        app.CFBundleIdentifier === packageId
+                    ) {
+                        if (!("Path" in app) || typeof app.Path !== "string") {
+                            throw ErrorHelper.getInternalError(
+                                InternalErrorCode.UnableToListInstalledApplicationsOnDevice,
+                            );
+                        }
+                        return app.Path;
                     }
                 }
 
